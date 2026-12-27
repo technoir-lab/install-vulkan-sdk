@@ -43,7 +43,7 @@ jobs:
           git config --global core.autocrlf false
           git config --global core.longpaths true
       - name: Checkout
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Install Vulkan SDK
         uses: ./
         with:
@@ -65,7 +65,7 @@ jobs:
     runs-on: macos-26
     steps:
       - name: Checkout
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Install Vulkan SDK
         uses: ./
         with:
@@ -85,7 +85,7 @@ jobs:
     runs-on: macos-26
     steps:
       - name: Checkout
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Install Vulkan SDK
         uses: ./
         with:
@@ -111,7 +111,7 @@ jobs:
     runs-on: macos-26
     steps:
       - name: Checkout
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Install Vulkan SDK
         uses: ./
         with:
@@ -145,7 +145,7 @@ jobs:
           git config --global core.autocrlf false
           git config --global core.longpaths true
       - name: Checkout
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Install Vulkan SDK
         uses: ./
         id: composite
@@ -181,7 +181,7 @@ jobs:
           .\tests\build\test_vulkan || echo COMPILE TEST ONLY COULD NOT RUN || exit /b 4
       - name: Setup tmate session on failure
         if: failure()
-        uses: mxschmitt/action-tmate@v3.24
+        uses: mxschmitt/action-tmate@35b54afac29c97fb54faba5b513f8fbd1882f113 # v3.24
         with:
           limit-access-to-actor: true
 
@@ -191,7 +191,7 @@ jobs:
     runs-on: ubuntu-26.04
     steps:
       - name: Checkout
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Install Vulkan SDK
         uses: ./
         with:
@@ -236,10 +236,10 @@ jobs:
     runs-on: macos-26
     steps:
       - name: Checkout
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Setup tmate session
         if: ${{ contains(github.event.inputs.extra_tests, 'tmate-before') }}
-        uses: mxschmitt/action-tmate@v3.24
+        uses: mxschmitt/action-tmate@35b54afac29c97fb54faba5b513f8fbd1882f113 # v3.24
         with:
           limit-access-to-actor: true
       - name: Install Vulkan SDK
@@ -250,7 +250,7 @@ jobs:
           cache: false
       - name: Setup tmate session
         if: steps.composite.outcome != 'success' || contains(github.event.inputs.extra_tests, 'tmate-after')
-        uses: mxschmitt/action-tmate@v3.24
+        uses: mxschmitt/action-tmate@35b54afac29c97fb54faba5b513f8fbd1882f113 # v3.24
         with:
           limit-access-to-actor: true
       - name: Smoke test Vulkan SDK
@@ -285,6 +285,6 @@ jobs:
           ./tests/build/test_vulkan
       - name: Setup tmate session on failure
         if: failure()
-        uses: mxschmitt/action-tmate@v3.24
+        uses: mxschmitt/action-tmate@35b54afac29c97fb54faba5b513f8fbd1882f113 # v3.24
         with:
           limit-access-to-actor: true
